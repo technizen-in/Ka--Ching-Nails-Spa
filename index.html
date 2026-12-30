@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ka-Ching Nails & Spa | Beauty & Nail Salon</title>
+<meta name="description" content="Discover Ka-Ching Nails & Spa at 23 Esplanade, Flying Fish Point, Queensland. Contact the salon for enquiries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --pink:#d99ca7;
+ --rose:#b96f81;
+ --deep:#573c46;
+ --gold:#c8a66c;
+ --cream:#fff9f5;
+ --ivory:#f5ece6;
+ --text:#483a3e;
+ --muted:#897b7d;
+ --white:#fff;
+ --border:#eadbd9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2}
+a{text-decoration:none;color:inherit}
+img{width:100%;height:100%;object-fit:cover;display:block}
+.container{width:min(1160px,90%);margin:auto}
+.eyebrow{color:var(--rose);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 25px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;transition:.25s;border-radius:3px}
+.btn-primary{background:var(--rose);color:white}
+.btn-primary:hover{background:var(--deep);transform:translateY(-2px)}
+.btn-outline{border:1px solid white;color:white}
+.btn-outline:hover{background:white;color:var(--deep)}
+header{height:82px;background:rgba(255,249,245,.97);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--border)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:23px;color:var(--deep);font-weight:700;line-height:1.1}
+.logo span{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-top:5px}
+.nav-links{display:flex;align-items:center;gap:28px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.nav-links a:hover{color:var(--rose)}
+.menu-btn{display:none;background:none;border:0;color:var(--deep);font-size:27px;cursor:pointer}
+.hero{min-height:700px;display:flex;align-items:center;color:white;position:relative;background:linear-gradient(90deg,rgba(55,31,42,.78),rgba(55,31,42,.18)),url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-content{max-width:700px;padding:110px 0}
+.hero .eyebrow{color:#f4d6d8}
+.hero h1{font-size:clamp(49px,7vw,82px);margin:20px 0}
+.hero h1 span{color:#f0c9c9}
+.hero p{font-size:16px;max-width:540px;color:#f5e9e8;margin-bottom:30px}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.hero-note{margin-top:42px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f4e1e0}
+.section{padding:90px 0}
+.heading{text-align:center;max-width:680px;margin:0 auto 45px}
+.heading h2{font-size:clamp(34px,4vw,48px);margin:13px 0}
+.heading p{color:var(--muted)}
+.intro{background:white}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-image{height:510px;position:relative;margin-right:20px}
+.intro-image img{border-radius:3px}
+.intro-image .overlap{position:absolute;right:-20px;bottom:-22px;width:44%;height:210px;border:8px solid white}
+.intro-copy h2{font-size:clamp(36px,4vw,49px);margin:14px 0 22px}
+.intro-copy p{color:var(--muted);margin-bottom:17px}
+.intro-copy .btn{margin-top:12px}
+.values{background:var(--deep);color:white;padding:48px 0}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
+.value-icon{font-size:30px;color:#e8c7aa;margin-bottom:12px}
+.values-grid h3{font-size:21px;margin-bottom:8px}
+.values-grid p{font-size:13px;color:#e1d4d5}
+.services{background:var(--ivory)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{background:white;border:1px solid var(--border);padding:30px;min-height:210px;transition:.25s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px #573c4610;border-color:var(--pink)}
+.service-icon{font-size:28px;color:var(--rose);margin-bottom:15px}
+.service-card h3{font-size:23px;margin-bottom:10px}
+.service-card p{font-size:13px;color:var(--muted)}
+.service-note{text-align:center;font-size:11px;color:var(--muted);margin-top:25px}
+.gallery-section{background:white}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:205px;gap:12px}
+.gallery-grid figure{overflow:hidden;position:relative;background:#e5d5d4;border-radius:3px}
+.gallery-grid figure:first-child,.gallery-grid figure:nth-child(7){grid-row:span 2}
+.gallery-grid figure:nth-child(4){grid-column:span 2}
+.gallery-grid img{transition:transform .6s}
+.gallery-grid figure:hover img{transform:scale(1.07)}
+.gallery-grid figcaption{position:absolute;bottom:0;left:0;right:0;padding:35px 14px 13px;color:white;background:linear-gradient(transparent,rgba(50,28,36,.75));font-size:12px;font-weight:600}
+.gallery-note{text-align:center;color:var(--muted);font-size:11px;margin-top:18px}
+.experience{background:var(--cream)}
+.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.experience-image{height:480px}
+.experience-image img{border-radius:3px}
+.experience-copy h2{font-size:clamp(35px,4vw,47px);margin:14px 0 20px}
+.experience-copy p{color:var(--muted);margin-bottom:17px}
+.experience-list{list-style:none;margin:20px 0}
+.experience-list li{padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.experience-list li:before{content:"✦";color:var(--rose);margin-right:12px}
+.quote{background:var(--deep);color:white;text-align:center;padding:75px 20px}
+.quote blockquote{font-family:'Playfair Display',serif;font-size:clamp(25px,4vw,38px);max-width:780px;margin:18px auto}
+.quote p{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7c9ca}
+.contact{background:white}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px}
+.contact-card{background:var(--cream);padding:35px;border:1px solid var(--border)}
+.contact-card h3{font-size:27px;margin-bottom:20px}
+.contact-line{padding:14px 0;border-bottom:1px solid var(--border);font-size:14px;overflow-wrap:anywhere}
+.contact-line strong{display:block;color:var(--rose);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.contact-line a:hover{color:var(--rose)}
+.social-link{display:inline-block;margin-top:20px;color:var(--deep);font-size:13px;font-weight:700;border-bottom:1px solid var(--gold);padding-bottom:5px}
+.map{width:100%;min-height:390px;border:0}
+.promo{background:#49343e;color:white;padding:78px 0}
+.promo-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.promo .eyebrow{color:#f0c6c7}
+.promo h2{font-size:clamp(35px,4vw,48px);margin:13px 0}
+.promo h3{font-size:23px;margin-bottom:17px}
+.promo p{color:#e3d5d9}
+.promo-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.promo-buttons .btn{font-size:10px;padding:13px 15px}
+.price-panel{border-left:1px solid #806c74;padding-left:35px}
+.price{font-family:'Playfair Display',serif;font-size:44px;color:#f1c6a9}
+.price-panel ul{list-style:none;padding:15px 0 20px;font-size:13px;color:#e7dcdf}
+.price-panel li{padding:5px 0}
+.price-panel li:before{content:"✓";color:#e8b8a9;margin-right:9px}
+footer{background:#30232a;color:white;padding:45px 0 20px}
+.footer-main{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-bottom:30px}
+.footer-main h3{font-size:27px}
+.footer-main p{font-size:13px;color:#c7b8bd;margin-top:8px}
+.footer-bottom{border-top:1px solid #59454e;text-align:center;padding-top:22px;color:#c7b8bd;font-size:12px}
+.footer-bottom a{color:#f0c6a9}
+.whatsapp{position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:#21965c;color:white;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:40;box-shadow:0 5px 20px #0003}
+.popup{position:fixed;inset:0;background:rgba(39,23,30,.78);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.popup-box{max-width:480px;width:100%;background:white;padding:38px;text-align:center;border-top:5px solid var(--rose);color:var(--text)}
+.popup-box h2{font-size:29px;margin:23px 0 12px}
+.popup-box p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.popup-contact{font-size:13px;color:var(--deep);margin-bottom:22px}
+.popup-contact a{font-weight:700;color:var(--rose)}
+.popup-box .btn{width:100%;border:0;cursor:pointer}
+@media(max-width:800px){
+ .nav-links{display:none;position:absolute;top:82px;left:0;right:0;background:var(--cream);padding:25px 5%;flex-direction:column;align-items:flex-start;gap:20px}
+ .nav-links.show{display:flex}.menu-btn{display:block}
+ .hero{min-height:600px}
+ .intro-grid,.experience-grid,.contact-grid,.promo-grid{grid-template-columns:1fr}
+ .intro-image{height:390px;margin-right:20px}
+ .experience-image{height:350px;order:2}
+ .values-grid{grid-template-columns:1fr;gap:26px}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+ .gallery-grid figure:first-child,.gallery-grid figure:nth-child(7){grid-row:span 1}
+ .gallery-grid figure:nth-child(4){grid-column:span 1}
+ .price-panel{border-left:0;border-top:1px solid #806c74;padding:25px 0 0}
+ .footer-main{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+ .section{padding:65px 0}
+ .hero h1{font-size:49px}
+ .service-grid{grid-template-columns:1fr}
+ .gallery-grid{grid-auto-rows:140px;gap:8px}
+ .contact-card{padding:25px}
+ .popup-box{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">Ka-Ching Nails & Spa<span>Beauty · Care · Style</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#about">About</a>
+   <a href="#services">Discover</a>
+   <a href="#gallery">Gallery</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">A little beauty, a lot of confidence</div>
+   <h1>LOVE YOUR<br>NAILS.<br><span>LOVE YOURSELF.</span></h1>
+   <p>Welcome to Ka-Ching Nails & Spa, a beauty destination in Flying Fish Point, Queensland. Make a little time for yourself and discover the joy of feeling polished and refreshed.</p>
+   <div class="hero-buttons">
+    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    <a href="#gallery" class="btn btn-outline">Explore the Gallery</a>
+   </div>
+   <div class="hero-note">23 Esplanade · Flying Fish Point · Queensland</div>
+  </div>
+ </div>
+</section>
+
+<section class="section intro" id="about">
+ <div class="container intro-grid">
+  <div class="intro-image">
+   <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1100&q=85" alt="Beautiful manicure and nail polish">
+   <img class="overlap" src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Nail art inspiration">
+  </div>
+  <div class="intro-copy">
+   <div class="eyebrow">Welcome to Ka-Ching</div>
+   <h2>A little time for you.</h2>
+   <p>Beauty is often found in the little details. A fresh look, a favourite colour or simply taking time out of a busy day can make you feel wonderful.</p>
+   <p>Ka-Ching Nails & Spa is a beauty parlour located on Esplanade at Flying Fish Point, Queensland.</p>
+   <p>Whether you're looking for nail inspiration or want to enquire about a beauty appointment, get in touch with the salon directly.</p>
+   <a href="#contact" class="btn btn-primary">Contact the Salon</a>
+  </div>
+ </div>
+</section>
+
+<section class="values">
+ <div class="container values-grid">
+  <div>
+   <div class="value-icon">✧</div>
+   <h3>Beauty & Style</h3>
+   <p>Find inspiration for your next look.</p>
+  </div>
+  <div>
+   <div class="value-icon">♡</div>
+   <h3>Me Time</h3>
+   <p>Make space for a little self-care.</p>
+  </div>
+  <div>
+   <div class="value-icon">✦</div>
+   <h3>Feel Fabulous</h3>
+   <p>Enjoy the confidence of a polished look.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section services" id="services">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Beauty inspiration</div>
+   <h2>A world of beauty details</h2>
+   <p>Explore some of the beauty and nail-care themes that make every look unique.</p>
+  </div>
+  <div class="service-grid">
+   <article class="service-card">
+    <div class="service-icon">✧</div>
+    <h3>Nail Inspiration</h3>
+    <p>Explore colours, finishes and ideas for your next nail look.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">♡</div>
+    <h3>Manicure Ideas</h3>
+    <p>Discover inspiration for neat, polished and beautiful nails.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">❀</div>
+    <h3>Nail Art</h3>
+    <p>From subtle details to expressive designs, find a style you love.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">✦</div>
+    <h3>Colour & Creativity</h3>
+    <p>Explore shades and combinations to complement your personal style.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">☘</div>
+    <h3>Self-Care</h3>
+    <p>Make a little room in your schedule for yourself.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">♡</div>
+    <h3>Beauty Enquiries</h3>
+    <p>Contact the salon directly to ask about available treatments and appointments.</p>
+   </article>
+  </div>
+  <p class="service-note">Please contact the salon to confirm available services, treatment details, prices and appointment availability.</p>
+ </div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">A little inspiration goes a long way</div>
+   <h2>Beautiful details</h2>
+   <p>Explore a collection of nail art, manicures, colours and beauty-inspired moments.</p>
+  </div>
+  <div class="gallery-grid">
+   <figure>
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85" alt="Professional nail manicure" loading="lazy">
+    <figcaption>Beautiful manicures</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Nail art design" loading="lazy">
+    <figcaption>Creative nail art</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=85" alt="Nail polish and manicure inspiration" loading="lazy">
+    <figcaption>Colour inspiration</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?auto=format&fit=crop&w=1000&q=85" alt="Beauty and nail care setting" loading="lazy">
+    <figcaption>Beauty moments</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=85" alt="Nail colour and polish" loading="lazy">
+    <figcaption>Lovely shades</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=85" alt="Nail salon and manicure" loading="lazy">
+    <figcaption>Salon inspiration</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Detailed nail design" loading="lazy">
+    <figcaption>Little details</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=700&q=85" alt="Beauty products and styling" loading="lazy">
+    <figcaption>Beauty essentials</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Nail polish and manicure" loading="lazy">
+    <figcaption>Polished perfection</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85" alt="Beauty products" loading="lazy">
+    <figcaption>Beauty collection</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85" alt="Beauty and makeup products" loading="lazy">
+    <figcaption>Beauty inspiration</figcaption>
+   </figure>
+   <figure>
+    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=700&q=85" alt="Cosmetics and beauty products" loading="lazy">
+    <figcaption>Everyday glamour</figcaption>
+   </figure>
+  </div>
+  <p class="gallery-note">Images are illustrative stock photography, not confirmed photographs of Ka-Ching Nails & Spa or its actual work.</p>
+ </div>
+</section>
+
+<section class="section experience">
+ <div class="container experience-grid">
+  <div class="experience-image">
+   <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1100&q=85" alt="Nail salon experience" loading="lazy">
+  </div>
+  <div class="experience-copy">
+   <div class="eyebrow">Your beauty moment</div>
+   <h2>Because you deserve a little pampering.</h2>
+   <p>Sometimes a small change can make a big difference. Choose a look that reflects your personality and enjoy taking some time for yourself.</p>
+   <p>Have a particular style in mind? Contact Ka-Ching Nails & Spa to discuss your preferences and available appointment options.</p>
+   <ul class="experience-list">
+    <li>Find inspiration for your next nail look</li>
+    <li>Explore colours and creative styles</li>
+    <li>Ask about salon services and availability</li>
+    <li>Get in touch to plan your visit</li>
+   </ul>
+   <a href="tel:+61428331294" class="btn btn-primary">Call the Salon</a>
+  </div>
+ </div>
+</section>
+
+<section class="quote">
+ <div class="eyebrow" style="color:#e9b8c1">A little beauty reminder</div>
+ <blockquote>“Life isn't perfect, but your nails can be fabulous.”</blockquote>
+ <p>Beauty · Creativity · Confidence</p>
+</section>
+
+<section class="section contact" id="contact">
+ <div class="container">
+  <div class="heading">
+   <div class="eyebrow">Let's connect</div>
+   <h2>Visit Ka-Ching Nails & Spa</h2>
+   <p>For salon enquiries and appointment information, get in touch directly.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-card">
+    <h3>Ka-Ching Nails & Spa</h3>
+    <div class="contact-line">
+     <strong>Address</strong>
+     23 Esplanade, Flying Fish Point QLD 4860, Australia
+    </div>
+    <div class="contact-line">
+     <strong>Phone</strong>
+     <a href="tel:+61428331294">0428 331 294</a>
+    </div>
+    <div class="contact-line">
+     <strong>Email</strong>
+     <a href="mailto:kay@kachingnails.com.au">kay@kachingnails.com.au</a>
+    </div>
+    <a class="social-link" href="https://www.facebook.com/kaymfox/" target="_blank" rel="noopener">Connect on Facebook ↗</a>
+    <div style="margin-top:25px">
+     <a href="https://www.google.com/maps/search/?api=1&query=-17.4937934%2C146.0765359" class="btn btn-primary" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+   </div>
+   <iframe class="map" title="Ka-Ching Nails & Spa location map" src="https://www.google.com/maps?q=-17.4937934,146.0765359&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+ </div>
+</section>
+
+<section class="promo">
+ <div class="container promo-grid">
+  <div>
+   <div class="eyebrow">Give your business a beautiful online presence</div>
+   <h2>LOVE THIS WEBSITE?</h2>
+   <h3>We Can Build A Similar Or Even Better Website For You.</h3>
+   <p>Showcase your business with a professional website and a custom domain like <strong>yourbusiness.com.au</strong>.</p>
+   <div class="promo-buttons">
+    <a class="btn btn-primary" style="background:#c98b82" href="https://wa.me/61342361236" target="_blank" rel="noopener">BUILD MY WEBSITE</a>
+    <a class="btn btn-outline" href="https://technizen.com.au/pay299" target="_blank" rel="noopener">Get this template</a>
+    <a class="btn btn-outline" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Browse other templates</a>
+   </div>
+  </div>
+  <div class="price-panel">
+   <div class="eyebrow">Affordable website package</div>
+   <div class="price">A$299*</div>
+   <p>Single page website starting price for the first year.</p>
+   <ul>
+    <li>Custom domain and online presence</li>
+    <li>Build brand awareness and credibility</li>
+    <li>24/7 business availability</li>
+    <li>Booking and enquiry management</li>
+    <li>Mobile-friendly website design</li>
+    <li>Improve online visibility</li>
+    <li>Renewal 60% OFF</li>
+   </ul>
+   <p style="font-size:11px">*Starting price. Package terms and inclusions apply.</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="footer-main">
+   <div>
+    <h3>Ka-Ching Nails & Spa</h3>
+    <p>Beauty, creativity and a little time for yourself.</p>
+   </div>
+   <a href="#home" class="btn btn-outline">Back to Top ↑</a>
+  </div>
+  <div class="footer-bottom" id="7lbpme">
+
+    This sample website was developed by
+    <a href="https://technizen.in/">Technizen Solutions</a>.
+
+    <br><br>
+
+    Want a website like this for your business?
+    Contact Technizen Solutions.
+
+    <br><br>
+
+    © 2026 Technizen Solutions · Sample Website Concept
+
+  </div>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/61342361236" target="_blank" rel="noopener" aria-label="Contact Technizen Solutions on WhatsApp">✆</a>
+
+<div class="popup" id="techPopup">
+ <div class="popup-box">
+  <div class="logo">Technizen Solutions<span>Website Design & Development</span></div>
+  <h2>Welcome to this website concept!</h2>
+  <p>This sample website concept has been designed and developed by Technizen Solutions. All rights reserved to Technizen Solutions.</p>
+  <div class="popup-contact">
+   Want a website like this for your business?<br>
+   <a href="https://technizen.com.au/promo" target="_blank" rel="noopener">technizen.com.au</a><br>
+   WhatsApp: <a href="https://wa.me/61342361236" target="_blank" rel="noopener">+61 3 4236 1236</a>
+  </div>
+  <button class="btn btn-primary" onclick="closePopup()">Continue to Website</button>
+ </div>
+</div>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+document.querySelectorAll(".nav-links a").forEach(function(link){
+ link.addEventListener("click",function(){
+  document.getElementById("navLinks").classList.remove("show");
+ });
+});
+function closePopup(){
+ document.getElementById("techPopup").style.display="none";
+}
+document.getElementById("techPopup").addEventListener("click",function(e){
+ if(e.target===this){closePopup();}
+});
+</script>
+</body>
+</html>
